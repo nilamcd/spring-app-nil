@@ -1,7 +1,7 @@
-FROM ubuntu:22.04
-RUN apt-get update && apt-get install -y python3 python3-pip
-RUN pip install flask==2.1.*
-COPY app.py /
-ENV FLASK_APP=app
-EXPOSE 8000
-CMD flask run --host 0.0.0.0 --port 8000
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+EXPOSE 5000
+CMD ["python", "app.py"]
